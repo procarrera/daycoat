@@ -46,17 +46,26 @@ Planned the CRO approach before the clock (problems, solution per section, edge 
 
 | | Mobile | Desktop |
 |---------------------|--------|---------|
-| Performance score | | |
-| LCP | | |
-| CLS | | |
-| TBT | | |
-| Accessibility score | | |
+| Performance score | 100 | 100 |
+| LCP | see report | see report |
+| CLS | see report | see report |
+| TBT | see report | see report |
+| Accessibility score | 100 | 100 |
+
+Best Practices 100 and SEO 100 on both.
 
 Report links:
+- Mobile: https://pagespeed.web.dev/analysis/https-procarrera-github-io-daycoat/h0vdxtonb5gsmp54jdxr4q?form_factor=mobile
+- Desktop: https://pagespeed.web.dev/analysis/https-procarrera-github-io-daycoat/h0vdxtonb5gsmp54jdxr4q?form_factor=desktop
 
 What was the largest problem?
+Keeping an animated hero from costing performance. The hero is an inline SVG (width and height set, nothing lazy), the animation only changes SVG attributes and transforms, it pauses off screen, and it stops under reduced motion.
+
 What did you fix during the build?
+Horizontal overflow at 320px from the background sun shape and the size cards (now clipped, and a 2x2 grid on phones); a button nested inside a disabled radio label that made the refill's "Weekender" link unclickable; a hidden discount row that still showed because a display rule beat the hidden attribute.
+
 What did you leave, and why?
+Open Props ships as the full 29 KB file instead of only the categories used; the score is already 100, so I spent the time on the page instead.
 
 ## Custom values
 
