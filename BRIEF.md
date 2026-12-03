@@ -9,7 +9,7 @@
 
 Plain HTML, CSS and one small JS file, served statically from GitHub Pages. The brief allows a Shopify theme, a framework or plain HTML, and asks for no back end, cart or checkout. This page is one product, one fetch of `product.json`, and three interactive pieces (size picker, promo code, buy button), so a framework would add build time and kilobytes without changing anything the customer feels. No build step also means the reviewer reads exactly what ships. Fonts are self-hosted WOFF2 with `preload`, so nothing third-party sits on the critical path.
 
-In production on Shopify this ports straight to a theme section: the variant cards become a loop over `product.variants` (with `variant.available` and `compare_at_price`, which the kit data already mirrors), the promo code maps to a discount code at checkout, the buy button posts to `/cart/add.js`, and the support block becomes section blocks the merchant edits. I kept it static here because the brief has no store to connect to.
+In production on Shopify this ports straight to a theme section: the variant cards become a loop over `product.variants` (with `variant.available` and `compare_at_price`, which the kit data already mirrors), the promo code maps to a discount code at checkout, the buy button posts to `/cart/add.js`, and the support block becomes section blocks the merchant edits. I kept it static here because the brief has no store to connect to, and on purpose: the two hours went into the selling strategy (which objections stop this customer, in what order to answer them, how to make the price feel small, how to keep a sold-out size and an expired code from killing the sale) rather than into tooling. Porting this markup to Liquid or a framework is mechanical work; the conversion thinking is the part that does not port by itself.
 
 ## The idea
 
@@ -32,6 +32,9 @@ A long-scroll "education" page (UV index, SPF explained, skin-cancer facts). It 
 ## How it was made
 
 Planned the CRO approach before the clock (problems, solution per section, edge cases to test). Built with an AI coding assistant as a pair: it drafted the HTML/CSS/JS from that plan; I reviewed, adjusted copy and tested. Transcript/prompts: `ai/` _(add)_. Tested at 320, 390 and 1280 px with Playwright (no horizontal scroll), keyboard tab order, and every promo case.
+
+
+Time split, roughly: most of it on strategy and iteration (objection mapping, hero storytelling, price framing, several design directions tried and dropped), then build and states, then testing at 320px, keyboard and every promo case, then deploy and this write-up.
 
 ## Open questions
 
