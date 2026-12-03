@@ -39,7 +39,8 @@ Planned the CRO approach before the clock (problems, solution per section, edge 
 - TUESDAY10 applies to the already-discounted Twin price, not the was-price.
 - A failed code replaces a working one (the total never shows a stale discount).
 - Refill gets no "notify me": with no back end, a fake sign-up would be a broken promise.
-- Support order follows the objections (film, routine, duration, skin, shipping), not the JSON order.
+- The support answers keep the kit's order: it already opens with the biggest objection (white film). The long ingredients answer is capped at a 65ch measure so it reads well and never widens the page.
+- Under the $30 free-shipping line, the buy box says how far away it is and shows the $4 flat rate, so the Twin pack ($32) reads as the one that ships free.
 
 ## Performance
 

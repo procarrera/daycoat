@@ -16,35 +16,38 @@
   const perDayFmt = (n) => money(n) + "/day";
   const slug = (t) => t.toLowerCase().split(/[\s:]/)[0];
 
-  /* Normalise whatever shape the real kit uses into what the page needs.
-     Tolerates price in dollars or cents, "available" or "stock", "compare_at" names, etc. */
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* Map kit/content/product.json (prices in US cents) to what the page needs.
+     Days per stick come from the fact "One stick lasts about 30 days"; packs count their sticks. */
   function normalise(raw) {
-    const num = (v) => (v == null || v === "" ? null : typeof v === "string" ? parseFloat(v.replace(/[^0-9.]/g, "")) : v);
-    const toDollars = (v) => { const n = num(v); return n == null ? null : n > 500 ? n / 100 : n; };
-    const daysPer = raw.facts?.days_per_stick ?? 30;
-    const variants = (raw.variants || []).map((v) => {
-      const title = v.title || v.name;
-      const s = slug(title);
-      const stock = v.available ?? v.inStock ?? (typeof v.stock === "string" ? !/sold/i.test(v.stock) : v.stock > 0);
-      const sticks = v.days ? v.days / daysPer : /twin|weekender/.test(s) ? 2 : 1;
+    const p = raw.product || raw;
+    const cents = (v) => (v == null ? null : v / 100);
+    const daysFact = (p.facts || []).join(" ").match(/about (\d+) days/);
+    const daysPer = daysFact ? Number(daysFact[1]) : 30;
+    const variants = (p.variants || []).map((v) => {
+      const s = slug(v.name);
+      const sticks = /2 x/.test(v.detail) ? 2 : 1;      // "2 x 20 g" = two sticks' worth
       return {
-        id: v.id || s, key: s, title, detail: v.detail || v.size || "",
-        price: toDollars(v.price), compare: toDollars(v.compare_at_price ?? v.compareAtPrice ?? v.was),
-        available: !!stock, image: "kit/" + (v.image || `images/${s === "weekender" ? "set-weekender" : "stick-" + s}.svg`).replace(/^\.?\/?(kit\/)?/, ""),
-        days: Math.round(sticks * daysPer)
+        id: v.id, key: s, title: v.name, detail: v.detail,
+        price: cents(v.price), compare: cents(v.compare_at_price),
+        available: !!v.available, image: "kit/" + v.image,
+        days: sticks * daysPer
       };
     });
     const codes = {};
-    (raw.promo_codes || raw.promos || raw.codes || []).forEach((c) => { codes[String(c.code).toUpperCase()] = c; });
-    const faqs = (raw.support?.faqs || raw.faqs || raw.support || []).map?.((f) => ({ q: f.q || f.question, a: f.a || f.answer })) || [];
+    (raw.promo_codes || []).forEach((c) => { codes[String(c.code).toUpperCase()] = c; });
+    const sup = raw.support || {};
     return {
-      raw, variants, codes, faqs,
+      raw, variants, codes,
+      faqs: (sup.faqs || []).map((f) => ({ q: f.q, a: f.a })),
       unknownMsg: raw.promo_unknown_message || "We do not know this code.",
-      desc: raw.description || "",
-      shipping: raw.shipping?.rule || raw.shipping || "",
-      freeOver: num(raw.shipping?.free_over),
-      returns: raw.returns || "",
-      contact: raw.support?.contact || raw.contact || ""
+      desc: p.description || "",
+      shipping: raw.shipping?.message || "",
+      freeOver: cents(raw.shipping?.free_from),
+      flatRate: cents(raw.shipping?.flat_rate),
+      returns: sup.returns || "",
+      contact: sup.contact || {}
     };
   }
 
@@ -54,7 +57,7 @@
   function totals() {
     const v = state.data.variants.find((x) => x.id === state.selected);
     const sub = v.price;
-    const pct = state.promo ? Number(state.promo.value || 10) : 0;
+    const pct = state.promo ? Number(state.promo.percent_off ?? state.promo.value ?? 0) : 0;
     const disc = Math.round(sub * pct) / 100;
     const total = Math.max(0, sub - disc);
     return { v, sub, disc, total, perDay: total / v.days };
@@ -78,8 +81,8 @@
         <input type="radio" name="variant" value="${v.id}" ${v.available ? "" : "disabled"} ${v.id === state.selected ? "checked" : ""}
           aria-describedby="vd-${v.id}" ${v.available ? "" : `aria-labelledby="vn-${v.id}"`}>
         <img class="v-img" src="${v.image}" alt="" width="800" height="1000" loading="lazy" decoding="async">
-        <span class="v-name" id="vn-${v.id}">${v.title}</span>
-        <span class="v-detail" id="vd-${v.id}">${v.detail}${FOR[v.key] ? ". " + FOR[v.key] : ""}${v.available ? "" : " Sold out."}</span>
+        <span class="v-name" id="vn-${v.id}">${esc(v.title)}</span>
+        <span class="v-detail" id="vd-${v.id}">${esc(v.detail)}${FOR[v.key] ? ". " + FOR[v.key] : ""}${v.available ? "" : " Sold out."}</span>
         <span class="v-price">${money(v.price)}${v.compare ? ` <s><span class="sr-only">was </span>${money(v.compare)}</s>` : ""}</span>
         ${v.available ? `<span class="v-day"><b>${perDayFmt(perDay)}</b> <span>${v.days} days${Math.abs(perDay - best) < 1e-9 ? " · best value" : ""}</span></span>` : note}
       </${tag}>`;
@@ -104,7 +107,7 @@
   function renderShipping(total) {
     const d = state.data;
     let txt = d.shipping;
-    if (d.freeOver) txt = total >= d.freeOver ? "Free shipping on this order." : `${money(d.freeOver - total)} away from free shipping. ` + d.shipping;
+    if (d.freeOver) txt = total >= d.freeOver ? "Free shipping on this order." : `${money(d.freeOver - total)} away from free shipping. Otherwise ${money(d.flatRate)}.`;
     $("[data-shipping]").textContent = txt;
   }
 
@@ -114,11 +117,12 @@
     $("[data-returns]").textContent = d.returns;
     $("[data-faq]").innerHTML = d.faqs.map((f, i) => `
       <details${i === 0 ? " open" : ""}>
-        <summary>${f.q}</summary>
-        <div class="answer">${String(f.a).split(/\n+/).map((p) => `<p>${p}</p>`).join("")}</div>
+        <summary>${esc(f.q)}</summary>
+        <div class="answer">${String(f.a).split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
       </details>`).join("");
     const c = $("[data-contact]");
-    if (d.contact) { c.href = "mailto:" + d.contact; c.insertAdjacentHTML("afterend", `<p class="addr">${d.contact}</p>`); }
+    const ct = d.contact;
+    if (ct.email) { c.href = "mailto:" + ct.email; c.insertAdjacentHTML("afterend", `<p class="addr">${esc(ct.email)}</p><p class="addr">${esc(ct.hours || "")}</p><p class="addr">${esc(ct.reply_time || "")}</p>`); }
     const cheapest = Math.min(...d.variants.filter((v) => v.available).map((v) => v.price / v.days));
     $("[data-cheapest]").textContent = `from ${perDayFmt(cheapest)}`;
     const from = Math.min(...d.variants.filter((v) => v.available).map((v) => v.price));
@@ -167,7 +171,7 @@
       const box = $("[data-confirm]");
       box.innerHTML = `
         <h3><span data-icon="check"></span>In your bag.</h3>
-        <p><strong>${t.v.title}</strong> · ${t.v.detail}</p>
+        <p><strong>${esc(t.v.title)}</strong> · ${esc(t.v.detail)}</p>
         ${state.promo ? `<p>Code ${state.promo.code.toUpperCase()}: −${money(t.disc)}</p>` : ""}
         <p>Total <strong>${money(t.total)}</strong>. That is ${t.v.days} mornings covered, Tuesdays included.</p>
         <p class="muted">This is a demo page: nothing was charged.</p>`;
