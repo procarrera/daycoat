@@ -31,8 +31,7 @@ A long-scroll "education" page (UV index, SPF explained, skin-cancer facts). It 
 
 ## How it was made
 
-Planned the CRO approach before the clock (problems, solution per section, edge cases to test). Built with an AI coding assistant as a pair: it drafted the HTML/CSS/JS from that plan; I reviewed, adjusted copy and tested. Transcript/prompts: `ai/` _(add)_. Tested at 320, 390 and 1280 px with Playwright (no horizontal scroll), keyboard tab order, and every promo case.
-
+Planned the CRO approach before the clock (problems, solution per section, edge cases to test). Built with an AI coding assistant as a pair: it drafted the HTML/CSS/JS from that plan; I reviewed, adjusted copy and tested. Prompts: [`ai/PROMPTS.md`](ai/PROMPTS.md). Tested at 320, 390 and 1280 px in a headless browser (no horizontal scroll), keyboard tab order, and every promo case.
 
 Time split, roughly: most of it on strategy and iteration (objection mapping, hero storytelling, price framing, several design directions tried and dropped), then build and states, then testing at 320px, keyboard and every promo case, then deploy and this write-up.
 
