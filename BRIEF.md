@@ -7,7 +7,9 @@
 
 ## Stack
 
-Plain HTML, CSS and one small JS file, served statically. The page is one product, one fetch of `product.json`, and three interactive pieces (variant radios, promo code, buy button). A framework would add build time and kilobytes without adding anything the customer feels. No build step also means the reviewer can open the repo and read exactly what ships. Fonts are self-hosted WOFF2 (latin subset, variable) with `preload`, so there is no third-party request on the critical path.
+Plain HTML, CSS and one small JS file, served statically from GitHub Pages. The brief allows a Shopify theme, a framework or plain HTML, and asks for no back end, cart or checkout. This page is one product, one fetch of `product.json`, and three interactive pieces (size picker, promo code, buy button), so a framework would add build time and kilobytes without changing anything the customer feels. No build step also means the reviewer reads exactly what ships. Fonts are self-hosted WOFF2 with `preload`, so nothing third-party sits on the critical path.
+
+In production on Shopify this ports straight to a theme section: the variant cards become a loop over `product.variants` (with `variant.available` and `compare_at_price`, which the kit data already mirrors), the promo code maps to a discount code at checkout, the buy button posts to `/cart/add.js`, and the support block becomes section blocks the merchant edits. I kept it static here because the brief has no store to connect to.
 
 ## The idea
 
