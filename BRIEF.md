@@ -1,7 +1,7 @@
 # Brief
 
 **Name:** Pedro Carrera
-**Time spent:** _fill in_
+**Time spent:** 1 h 45 min, including deploy and this write-up.
 **Live URL:** https://procarrera.github.io/daycoat/
 **Repository:** https://github.com/procarrera/daycoat
 
@@ -71,4 +71,7 @@ What did you leave, and why?
 
 ## Unfinished
 
-_Fill in at the deadline._
+- **Cart drawer.** Left out on purpose: the brief says "no server, no cart, no checkout. A confirmation on the page is enough." Add to bag shows an in-page confirmation (variant, discount, total) and moves focus to it. With more time I would turn that into a slide-in drawer with quantity and a "keep shopping" action.
+- **Quantity selector.** One unit per order for now; the Twin pack and Weekender cover "more than one".
+- **Back-in-stock for the refill.** It points to the Weekender, which includes a refill. A "notify me" needs a back end, so I did not fake one.
+- **Automated tests.** Coupon, variant and 320px checks were run by hand and with a headless browser script, not as a committed test suite.
