@@ -1,0 +1,73 @@
+# Brief
+
+**Name:** Pedro Carrera
+**Time spent:** _fill in_
+**Live URL:** https://procarrera.github.io/daycoat/
+**Repository:** https://github.com/procarrera/daycoat
+
+## Stack
+
+Plain HTML, CSS and one small JS file, served statically. The page is one product, one fetch of `product.json`, and three interactive pieces (variant radios, promo code, buy button). A framework would add build time and kilobytes without adding anything the customer feels. No build step also means the reviewer can open the repo and read exactly what ships. Fonts are self-hosted WOFF2 (latin subset, variable) with `preload`, so there is no third-party request on the critical path.
+
+## The idea
+
+Make sunscreen look as short as it is: the page proves "four swipes, dry in a minute, about $0.53/day" so a person who only wears it at the beach will try it on a Tuesday.
+
+## Design decisions
+
+1. **Sell the routine, product-first, with proof instead of fear.** A dark blue band (blue-12) with a single-line, gender-neutral portrait: the kit stick makes four swipes, each leaves a white layer, a timer counts the 60-second dry (sped up, and labelled as such), the layer fades to clear, and the timer turns into the sun at "7:03. Out the door." The three objections beside it (slow step, white film, price) light up in sync with the moment that answers them. A cartoon character and a "sunburnt friend" beat were tried and dropped: too childish for this customer, and fear plus red would break the brief. Subscription was tempting, but the kit has no subscription offer, so recurrence is sold with facts: about 30 days a stick, cost per day. The demo has a pause button (WCAG 2.2.2), stops off screen, and shows the end state under reduced motion.
+2. **Objections answered in order, before the price.** A dark strip right before the buy box counters the three reasons this customer does not buy: white film, a slow step, and price. Each one is a fact from the kit, not a claim we cannot back.
+3. **A buy box that cannot dead-end.** Twin pack is preselected (it is the anchor with the was-price and the cheapest per day). Refill stays visible but disabled, with a one-click route to the Weekender set, which includes a refill. Promo codes are normalised (trim, upper case); the expired code gets a neutral yellow notice because it is not the customer's mistake, and only an unknown code uses red. Total, per-day cost and the button label recalculate on every change.
+
+## Signature detail
+
+**Cost per day, everywhere a price appears.** Every variant shows "$0.53/day" next to its price (written in dollars, not "53¢", because "$0.53" reads as a smaller number). It turns "$32 for two sticks" into small change, and shows that the Twin pack is the best value without a lecture. With a promo code, the per-day figure under the total updates too.
+
+## Rejected alternative
+
+A long-scroll "education" page (UV index, SPF explained, skin-cancer facts). It is correct and generic, and it uses fear, which the brief says this customer ignores. A 60-second animated "film clearing" demo was also cut back to the rotating seal, to keep motion ambient and off the buying path.
+
+## How it was made
+
+Planned the CRO approach before the clock (problems, solution per section, edge cases to test). Built with an AI coding assistant as a pair: it drafted the HTML/CSS/JS from that plan; I reviewed, adjusted copy and tested. Transcript/prompts: `ai/` _(add)_. Tested at 320, 390 and 1280 px with Playwright (no horizontal scroll), keyboard tab order, and every promo case.
+
+## Open questions
+
+- Copy is in English, in the brand voice.
+- The brief describes the customer as "they", with no gender or age, so the cartoon character is drawn gender-neutral (short hair, no gendered cues).
+- About 30 days per 20 g stick for every variant; Twin and Weekender count as 60 days.
+- TUESDAY10 applies to the already-discounted Twin price, not the was-price.
+- A failed code replaces a working one (the total never shows a stale discount).
+- Refill gets no "notify me": with no back end, a fake sign-up would be a broken promise.
+- Support order follows the objections (film, routine, duration, skin, shipping), not the JSON order.
+
+## Performance
+
+| | Mobile | Desktop |
+|---------------------|--------|---------|
+| Performance score | | |
+| LCP | | |
+| CLS | | |
+| TBT | | |
+| Accessibility score | | |
+
+Report links:
+
+What was the largest problem?
+What did you fix during the build?
+What did you leave, and why?
+
+## Custom values
+
+- `--maxw: 72rem`: page measure; no Open Props token at this width.
+- Hero `h1` size `clamp(2.5rem, 11vw, 5.25rem)`: larger than `--font-size-fluid-3` so the headline is the first-screen anchor; floors at 2.5rem so "Out the door." fits 320px.
+- Display letter-spacing `-0.02em` / `-0.035em`: sits between `--font-letterspacing-0` (-.05em) and `-1` (.025em); Bricolage at large sizes needs tightening, not loosening.
+- Seal: 60 s rotation (`animation: spin 60s`): the duration is the message (one turn = one minute to dry). SVG text sizes inside the seal are in viewBox units.
+- Sun drift 40 s, stick sway 7 s: ambient loops, far longer than any duration token by design.
+- Swipe stroke 14 (SVG units) and dash length 120: geometry of the drawing, not a UI token.
+- Logo width 128px.
+- Highlighter gradient stops (55% / 92%): draws a marker band under the text.
+
+## Unfinished
+
+_Fill in at the deadline._

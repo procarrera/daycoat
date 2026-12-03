@@ -1,0 +1,47 @@
+{
+  "_note": "RECONSTRUCTED from the brief's tables before the real kit arrived. Values the brief states verbatim: variant names, details, prices, stock, promo codes and their messages. Every key listed in _guessed is invented and must be replaced by the real file. app.js normalises shapes, so if the real keys differ, only normalise() in app.js needs a tweak.",
+  "_guessed": [
+    "all key names / structure",
+    "description",
+    "facts.days_per_stick (brief says 'about 30 days')",
+    "shipping",
+    "returns",
+    "support.faqs (questions and answers are placeholders; real kit has five, one long)",
+    "support.contact (address)",
+    "variants[].id, variants[].image, variants[].days"
+  ],
+  "title": "Daily Mineral Stick SPF 50",
+  "vendor": "Daycoat",
+  "description": "A mineral sunscreen stick. Zinc oxide filter. No scent. One swipe for each cheek, the forehead, the nose. It dries clear in one minute.",
+  "facts": {
+    "spf": 50,
+    "filter": "Zinc oxide",
+    "scent": "None",
+    "dry_time": "One minute",
+    "days_per_stick": 30
+  },
+  "currency": "USD",
+  "variants": [
+    { "id": "pocket", "title": "Pocket stick", "detail": "20 g", "price": 18.00, "compare_at_price": null, "available": true, "image": "images/stick-pocket.svg", "days": 30 },
+    { "id": "twin", "title": "Twin pack", "detail": "2 x 20 g", "price": 32.00, "compare_at_price": 36.00, "available": true, "image": "images/stick-twin.svg", "days": 60 },
+    { "id": "refill", "title": "Refill", "detail": "20 g, no case", "price": 14.00, "compare_at_price": null, "available": false, "image": "images/stick-refill.svg", "days": 30 },
+    { "id": "weekender", "title": "Weekender set: pocket stick, refill, and travel tin", "detail": "2 x 20 g and a tin", "price": 44.00, "compare_at_price": null, "available": true, "image": "images/set-weekender.svg", "days": 60 }
+  ],
+  "promo_codes": [
+    { "code": "TUESDAY10", "status": "active", "type": "percent", "value": 10, "message": "10% off your order." },
+    { "code": "BEACH25", "status": "expired", "type": "percent", "value": 25, "ends": "2026-08-31", "message": "This code ended on 31 August." }
+  ],
+  "promo_unknown_message": "We do not know this code.",
+  "shipping": { "rule": "Free shipping on orders over $30. Otherwise $4.95.", "free_over": 30, "flat_rate": 4.95 },
+  "returns": "Not for you? Send it back within 30 days.",
+  "support": {
+    "faqs": [
+      { "q": "Will it leave a white film?", "a": "No. The zinc oxide is blended to dry clear in about one minute." },
+      { "q": "How do I use it?", "a": "One swipe on each cheek, one on the forehead, one down the nose. Done." },
+      { "q": "How long does one stick last?", "a": "About 30 days of daily use." },
+      { "q": "Is it OK for sensitive skin?", "a": "PLACEHOLDER LONG ANSWER. The real kit has one deliberately long answer; this one stands in for it so the layout is tested. Mineral filters like zinc oxide sit on the skin and are often chosen by people with sensitive skin. There is no added scent. If your skin reacts to many products, try a small patch on your jaw first and wait a day. If you see redness or itching, stop using it and talk to a doctor or pharmacist, and bring the ingredient list with you so they can check each one against what you know already bothers you." },
+      { "q": "When will my order arrive?", "a": "Orders ship in 1 to 2 working days." }
+    ],
+    "contact": "hello@daycoat.example"
+  }
+}
